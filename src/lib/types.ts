@@ -1,4 +1,5 @@
 export type SensorType = 'ph' | 'turbidity' | 'tds' | 'water_flow';
+export type SensorStatus = 'normal' | 'warning' | 'danger' | 'unknown';
 
 export interface Sensor {
   id: string;
@@ -7,7 +8,8 @@ export interface Sensor {
   value: number;
   unit: string;
   timestamp: number;
-  status: 'normal' | 'warning' | 'danger' | 'unknown';
+  status: SensorStatus;
+  reason?: string;
 }
 
 export interface Alert {

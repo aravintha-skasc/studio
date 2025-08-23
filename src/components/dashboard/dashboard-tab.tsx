@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { WaterStorageCard } from "./water-storage-card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const chartData = [
   { month: "January", alerts: 10 },
@@ -23,7 +24,7 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function DashboardTab({ sensors, locationDetails }: { sensors: Sensor[], locationDetails: LocationDetails }) {
+export function DashboardTab({ sensors, locationDetails, loading }: { sensors: Sensor[], locationDetails: LocationDetails, loading: boolean }) {
   const utilizationRate = locationDetails.capacity > 0 ? (locationDetails.currentStorage / locationDetails.capacity) * 100 : 0;
   
   return (
@@ -43,9 +44,25 @@ export function DashboardTab({ sensors, locationDetails }: { sensors: Sensor[], 
         />
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {sensors.map(sensor => (
-          <SensorCard key={sensor.id} sensor={sensor} />
-        ))}
+        {loading ? (
+          Array.from({ length: 4 }).map((_, index) => (
+             <Card key={index}>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <Skeleton className="h-4 w-24" />
+                 <Skeleton className="h-5 w-5 rounded-full" />
+              </CardHeader>
+              <CardContent>
+                <Skeleton className="h-10 w-20 mb-2" />
+                <Skeleton className="h-4 w-12 mb-4" />
+                <Skeleton className="h-8 w-24 rounded-full" />
+              </CardContent>
+            </Card>
+          ))
+        ) : (
+          sensors.map(sensor => (
+            <SensorCard key={sensor.id} sensor={sensor} />
+          ))
+        )}
       </div>
        <Card>
         <CardHeader>
