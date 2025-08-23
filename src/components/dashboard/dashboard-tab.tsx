@@ -1,6 +1,6 @@
 'use client'
 
-import { mockSensors } from "@/lib/data";
+import { Sensor } from "@/lib/types";
 import { SensorCard } from "./sensor-card"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart"
@@ -22,11 +22,11 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function DashboardTab() {
+export function DashboardTab({ sensors }: { sensors: Sensor[] }) {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {mockSensors.map(sensor => (
+        {sensors.map(sensor => (
           <SensorCard key={sensor.id} sensor={sensor} />
         ))}
       </div>

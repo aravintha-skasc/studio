@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   Menu,
   Settings,
+  MapPin,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -19,6 +20,7 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Logo } from "./logo"
+import type { LocationData } from "@/lib/data"
 
 function LanguageIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -43,8 +45,13 @@ function LanguageIcon(props: React.SVGProps<SVGSVGElement>) {
     )
 }
 
+interface HeaderProps {
+    locations: LocationData[];
+    activeLocation: LocationData;
+    onLocationChange: (location: LocationData) => void;
+}
 
-export function Header() {
+export function Header({ locations, activeLocation, onLocationChange }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       <Sheet>
@@ -87,8 +94,26 @@ export function Header() {
           </nav>
         </SheetContent>
       </Sheet>
-      <div className="relative ml-auto flex-1 md:grow-0">
+      <div className="relative ml-auto flex items-center gap-2 md:grow-0">
          <Logo className="h-8 w-auto text-primary" />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="flex items-center gap-2">
+                <MapPin className="h-4 w-4" />
+                <span className="hidden md:inline">{activeLocation.name}</span>
+                 <span className="inline md:hidden">Location</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Select Location</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {locations.map((location) => (
+                <DropdownMenuItem key={location.id} onClick={() => onLocationChange(location)}>
+                  {location.name}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
       </div>
        <DropdownMenu>
         <DropdownMenuTrigger asChild>

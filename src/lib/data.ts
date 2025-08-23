@@ -1,6 +1,12 @@
 import type { Sensor, Alert, Thresholds } from './types';
 
-export const mockSensors: Sensor[] = [
+export interface LocationData {
+  id: string;
+  name: string;
+  sensors: Sensor[];
+}
+
+const mainReservoirSensors: Sensor[] = [
   {
     id: 'ph-sensor-01',
     name: 'pH Level',
@@ -26,7 +32,7 @@ export const mockSensors: Sensor[] = [
     value: 350,
     unit: 'ppm',
     timestamp: Date.now(),
-    status: 'warning',
+    status: 'normal',
   },
   {
     id: 'flow-sensor-01',
@@ -37,6 +43,90 @@ export const mockSensors: Sensor[] = [
     timestamp: Date.now(),
     status: 'normal',
   },
+];
+
+const pumpStationASensors: Sensor[] = [
+  {
+    id: 'ph-sensor-02',
+    name: 'pH Level',
+    type: 'ph',
+    value: 6.8,
+    unit: 'pH',
+    timestamp: Date.now(),
+    status: 'warning',
+  },
+  {
+    id: 'turbidity-sensor-02',
+    name: 'Turbidity',
+    type: 'turbidity',
+    value: 5.1,
+    unit: 'NTU',
+    timestamp: Date.now(),
+    status: 'warning',
+  },
+  {
+    id: 'tds-sensor-02',
+    name: 'Total Dissolved Solids',
+    type: 'tds',
+    value: 480,
+    unit: 'ppm',
+    timestamp: Date.now(),
+    status: 'normal',
+  },
+  {
+    id: 'flow-sensor-02',
+    name: 'Water Flow',
+    type: 'water_flow',
+    value: 25.0,
+    unit: 'L/min',
+    timestamp: Date.now(),
+    status: 'normal',
+  },
+];
+
+const filtrationPlantSensors: Sensor[] = [
+  {
+    id: 'ph-sensor-03',
+    name: 'pH Level',
+    type: 'ph',
+    value: 7.0,
+    unit: 'pH',
+    timestamp: Date.now(),
+    status: 'normal',
+  },
+  {
+    id: 'turbidity-sensor-03',
+    name: 'Turbidity',
+    type: 'turbidity',
+    value: 1.2,
+    unit: 'NTU',
+    timestamp: Date.now(),
+    status: 'normal',
+  },
+  {
+    id: 'tds-sensor-03',
+    name: 'Total Dissolved Solids',
+    type: 'tds',
+    value: 210,
+    unit: 'ppm',
+    timestamp: Date.now(),
+    status: 'normal',
+  },
+  {
+    id: 'flow-sensor-03',
+    name: 'Water Flow',
+    type: 'water_flow',
+    value: 12.5,
+    unit: 'L/min',
+    timestamp: Date.now(),
+    status: 'normal',
+  },
+];
+
+export const locations: LocationData[] = [
+  { id: 'loc-1', name: 'Main Reservoir', sensors: mainReservoirSensors },
+  { id: 'loc-2', name: 'Pump Station A', sensors: pumpStationASensors },
+  { id: 'loc-3', name: 'Filtration Plant', sensors: filtrationPlantSensors },
 ];
 
 
