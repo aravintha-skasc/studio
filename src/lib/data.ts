@@ -1,43 +1,44 @@
 import type { Sensor, Alert, Thresholds } from './types';
 
-export const mockSensors: Sensor[] = [
+export const initialSensors: Sensor[] = [
   {
     id: 'ph-sensor-01',
     name: 'pH Level',
     type: 'ph',
-    value: 7.2,
+    value: 0,
     unit: 'pH',
     timestamp: Date.now(),
-    status: 'normal',
+    status: 'unknown',
   },
   {
     id: 'turbidity-sensor-01',
     name: 'Turbidity',
     type: 'turbidity',
-    value: 4.5,
+    value: 0,
     unit: 'NTU',
     timestamp: Date.now(),
-    status: 'normal',
+    status: 'unknown',
   },
   {
     id: 'tds-sensor-01',
     name: 'Total Dissolved Solids',
     type: 'tds',
-    value: 350,
+    value: 0,
     unit: 'ppm',
     timestamp: Date.now(),
-    status: 'warning',
+    status: 'unknown',
   },
   {
     id: 'flow-sensor-01',
     name: 'Water Flow',
     type: 'water_flow',
-    value: 15.2,
+    value: 0,
     unit: 'L/min',
     timestamp: Date.now(),
-    status: 'normal',
+    status: 'unknown',
   },
 ];
+
 
 export const mockHistoricalData: Record<string, number[]> = {
   ph: [7.1, 7.2, 7.0, 7.3, 7.2, 6.9, 7.1, 8.5, 7.2, 7.4],

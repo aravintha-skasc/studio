@@ -7,7 +7,7 @@ export interface Sensor {
   value: number;
   unit: string;
   timestamp: number;
-  status: 'normal' | 'warning' | 'danger';
+  status: 'normal' | 'warning' | 'danger' | 'unknown';
 }
 
 export interface Alert {
