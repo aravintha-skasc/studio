@@ -1,10 +1,11 @@
 'use client'
 
-import { Sensor } from "@/lib/types";
+import { Sensor, LocationDetails } from "@/lib/types";
 import { SensorCard } from "./sensor-card"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { WaterStorageCard } from "./water-storage-card";
 
 const chartData = [
   { month: "January", alerts: 10 },
@@ -22,9 +23,25 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function DashboardTab({ sensors }: { sensors: Sensor[] }) {
+export function DashboardTab({ sensors, locationDetails }: { sensors: Sensor[], locationDetails: LocationDetails }) {
+  const utilizationRate = locationDetails.capacity > 0 ? (locationDetails.currentStorage / locationDetails.capacity) * 100 : 0;
+  
   return (
     <div className="space-y-6">
+       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <WaterStorageCard 
+          title="Current Water Storage"
+          value={locationDetails.currentStorage}
+          unit={locationDetails.unit}
+          description="Live from storage tank sensors"
+        />
+         <WaterStorageCard 
+          title="Water Utilisation Rate"
+          value={utilizationRate}
+          unit="%"
+          description="Based on current storage vs. capacity"
+        />
+      </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {sensors.map(sensor => (
           <SensorCard key={sensor.id} sensor={sensor} />

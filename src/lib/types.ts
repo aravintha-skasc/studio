@@ -24,3 +24,9 @@ export interface Thresholds {
   turbidity_max: number;
   tds_max: number;
 }
+
+export interface LocationDetails {
+  capacity: number;
+  currentStorage: number;
+  unit: string;
+}

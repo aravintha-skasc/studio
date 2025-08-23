@@ -13,9 +13,11 @@ import { Sensor } from "@/lib/types";
 export default function DashboardPage() {
   const [activeLocation, setActiveLocation] = useState<LocationData>(locations[0]);
   const [sensorData, setSensorData] = useState<Sensor[]>(activeLocation.sensors);
+  const [locationDetails, setLocationDetails] = useState(activeLocation.details);
 
   useEffect(() => {
     setSensorData(activeLocation.sensors);
+    setLocationDetails(activeLocation.details);
   }, [activeLocation]);
 
   // Simulate real-time data updates
@@ -44,6 +46,14 @@ export default function DashboardPage() {
           return { ...sensor, value: parseFloat(newValue.toFixed(2)) };
         })
       );
+      
+      // Also simulate storage changes
+      setLocationDetails(prevDetails => {
+          const storageChange = (Math.random() - 0.4) * (prevDetails.capacity * 0.01);
+          const newStorage = Math.max(0, Math.min(prevDetails.capacity, prevDetails.currentStorage + storageChange));
+          return {...prevDetails, currentStorage: newStorage };
+      });
+
     }, 2000); // Update every 2 seconds
 
     return () => clearInterval(interval);
@@ -75,7 +85,7 @@ export default function DashboardPage() {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="dashboard" className="mt-4">
-              <DashboardTab sensors={sensorData} />
+              <DashboardTab sensors={sensorData} locationDetails={locationDetails} />
             </TabsContent>
             <TabsContent value="alerts" className="mt-4">
               <AlertsTab />
