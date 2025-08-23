@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from "react";
-import { MainSidebar } from "@/components/dashboard/main-sidebar"
 import { Header } from "@/components/dashboard/header"
 import { DashboardTab } from "@/components/dashboard/dashboard-tab"
 import { AlertsTab } from "@/components/dashboard/alerts-tab"
@@ -53,7 +52,6 @@ export default function DashboardPage() {
 
   return (
     <div className="flex min-h-screen w-full bg-muted/40">
-      <MainSidebar />
       <div className="flex flex-1 flex-col">
         <Header 
           locations={locations}

@@ -1,7 +1,6 @@
 import Link from "next/link"
 import {
   Bell,
-  Droplets,
   LayoutDashboard,
   Menu,
   Settings,
@@ -53,7 +52,14 @@ interface HeaderProps {
 
 export function Header({ locations, activeLocation, onLocationChange }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:px-6">
+       <Link
+          href="#"
+          className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
+        >
+          <Logo className="h-6 w-6 text-primary-foreground" />
+          <span className="sr-only">Aqua Insight</span>
+        </Link>
       <Sheet>
         <SheetTrigger asChild>
           <Button size="icon" variant="outline" className="sm:hidden">
