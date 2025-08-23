@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getLatestSensorData } from '../sensor-data/route';
+import { getLatestSensorData } from '@/app/api/sensor-data/route';
 import { initialSensors } from '@/lib/data';
 import { Sensor } from '@/lib/types';
 
