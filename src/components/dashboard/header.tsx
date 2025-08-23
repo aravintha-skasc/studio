@@ -2,7 +2,6 @@ import Link from "next/link"
 import {
   Bell,
   Droplets,
-  Globe,
   LayoutDashboard,
   Menu,
   Settings,
@@ -20,6 +19,30 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Logo } from "./logo"
+
+function LanguageIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            {...props}
+        >
+            <path d="M6.38 13.62a2.33 2.33 0 0 1-2.12.72c-1.17 0-2.12-.9-2.12-2s.95-2 2.12-2a2.4 2.4 0 0 1 2.22.9" />
+            <path d="M5.31 10.33V5.31h1.59" />
+            <path d="M12.28 17.56a4.67 4.67 0 0 1-3.69-1.59 4.81 4.81 0 0 1-1.27-3.64c0-2.54 2.06-4.59 4.59-4.59s4.59 2.05 4.59 4.59a4.75 4.75 0 0 1-1.38 3.53" />
+            <path d="M16.88 12.31h1.88a2.35 2.35 0 0 1 2.34 2.33v.09a2.2 2.2 0 0 1-.49 1.45 2.08 2.08 0 0 1-1.4.64 2.5 2.5 0 0 1-2.07-.86" />
+            <path d="M18.82 12.4v-1.59c0-2.01.99-2.92 2.92-2.92" />
+        </svg>
+    )
+}
+
 
 export function Header() {
   return (
@@ -70,7 +93,7 @@ export function Header() {
        <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon">
-            <Globe className="h-5 w-5" />
+            <LanguageIcon className="h-5 w-5" />
             <span className="sr-only">Select language</span>
           </Button>
         </DropdownMenuTrigger>
