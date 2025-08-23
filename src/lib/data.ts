@@ -6,128 +6,63 @@ export interface LocationData {
   sensors: Sensor[];
 }
 
-const mainReservoirSensors: Sensor[] = [
-  {
-    id: 'ph-sensor-01',
-    name: 'pH Level',
-    type: 'ph',
-    value: 7.2,
-    unit: 'pH',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
-  {
-    id: 'turbidity-sensor-01',
-    name: 'Turbidity',
-    type: 'turbidity',
-    value: 4.5,
-    unit: 'NTU',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
-  {
-    id: 'tds-sensor-01',
-    name: 'Total Dissolved Solids',
-    type: 'tds',
-    value: 350,
-    unit: 'ppm',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
-  {
-    id: 'flow-sensor-01',
-    name: 'Water Flow',
-    type: 'water_flow',
-    value: 15.2,
-    unit: 'L/min',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
+function createDefaultSensors(locationId: string): Sensor[] {
+  return [
+    {
+      id: `ph-sensor-${locationId}`,
+      name: 'pH Level',
+      type: 'ph',
+      value: 7.0,
+      unit: 'pH',
+      timestamp: Date.now(),
+      status: 'normal',
+    },
+    {
+      id: `turbidity-sensor-${locationId}`,
+      name: 'Turbidity',
+      type: 'turbidity',
+      value: 1.5,
+      unit: 'NTU',
+      timestamp: Date.now(),
+      status: 'normal',
+    },
+    {
+      id: `tds-sensor-${locationId}`,
+      name: 'Total Dissolved Solids',
+      type: 'tds',
+      value: 250,
+      unit: 'ppm',
+      timestamp: Date.now(),
+      status: 'normal',
+    },
+    {
+      id: `flow-sensor-${locationId}`,
+      name: 'Water Flow',
+      type: 'water_flow',
+      value: 20.0,
+      unit: 'L/min',
+      timestamp: Date.now(),
+      status: 'normal',
+    },
+  ];
+}
+
+
+const newLocationNames = [
+    "Manikarapalayam", "Peelamedu", "Nallampalayam", "Kovundampalayam", 
+    "Ganeshlayout", "Raja street", "Rangalayout 1", "Rangalayout 2", 
+    "Manish nagar", "R S Puram", "Saibaba colony", "S P nagar", 
+    "Water Storage Tank F", "Water Tower G", "Kovaipudhur", "Race course", 
+    "Saravanampatti", "Gandhipuram", "kuniamuthur", "Perur", "Singanallur", 
+    "Karamadai", "Gandhipark", "Annur", "Cheran ma nagar", "Mageshwari nagar", 
+    "VIP colony", "Nanjappa nagar", "NSNpalayam"
 ];
 
-const pumpStationASensors: Sensor[] = [
-  {
-    id: 'ph-sensor-02',
-    name: 'pH Level',
-    type: 'ph',
-    value: 6.8,
-    unit: 'pH',
-    timestamp: Date.now(),
-    status: 'warning',
-  },
-  {
-    id: 'turbidity-sensor-02',
-    name: 'Turbidity',
-    type: 'turbidity',
-    value: 5.1,
-    unit: 'NTU',
-    timestamp: Date.now(),
-    status: 'warning',
-  },
-  {
-    id: 'tds-sensor-02',
-    name: 'Total Dissolved Solids',
-    type: 'tds',
-    value: 480,
-    unit: 'ppm',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
-  {
-    id: 'flow-sensor-02',
-    name: 'Water Flow',
-    type: 'water_flow',
-    value: 25.0,
-    unit: 'L/min',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
-];
-
-const filtrationPlantSensors: Sensor[] = [
-  {
-    id: 'ph-sensor-03',
-    name: 'pH Level',
-    type: 'ph',
-    value: 7.0,
-    unit: 'pH',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
-  {
-    id: 'turbidity-sensor-03',
-    name: 'Turbidity',
-    type: 'turbidity',
-    value: 1.2,
-    unit: 'NTU',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
-  {
-    id: 'tds-sensor-03',
-    name: 'Total Dissolved Solids',
-    type: 'tds',
-    value: 210,
-    unit: 'ppm',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
-  {
-    id: 'flow-sensor-03',
-    name: 'Water Flow',
-    type: 'water_flow',
-    value: 12.5,
-    unit: 'L/min',
-    timestamp: Date.now(),
-    status: 'normal',
-  },
-];
-
-export const locations: LocationData[] = [
-  { id: 'loc-1', name: 'Main Reservoir', sensors: mainReservoirSensors },
-  { id: 'loc-2', name: 'Pump Station A', sensors: pumpStationASensors },
-  { id: 'loc-3', name: 'Filtration Plant', sensors: filtrationPlantSensors },
-];
+export const locations: LocationData[] = newLocationNames.map((name, index) => ({
+  id: `loc-${index + 1}`,
+  name: name,
+  sensors: createDefaultSensors(`loc-${index + 1}`),
+}));
 
 
 export const mockHistoricalData: Record<string, number[]> = {
