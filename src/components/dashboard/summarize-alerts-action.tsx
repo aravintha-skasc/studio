@@ -28,7 +28,7 @@ export function SummarizeAlertsAction({ alerts }: { alerts: Alert[] }) {
         const alertLog = alerts
           .map(
             (a) =>
-              `[${new Date(a.timestamp).toISOString()}] ${a.message} (Sensor: ${a.sensorType}, Value: ${a.value})`
+              `[${new Date(a.timestamp).toISOString()}] Location: ${a.locationName}, Message: ${a.message} (Sensor: ${a.sensorType}, Value: ${a.value})`
           )
           .join('\n');
         
