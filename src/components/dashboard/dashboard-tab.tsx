@@ -1,3 +1,5 @@
+'use client'
+
 import { mockSensors } from "@/lib/data"
 import { SensorCard } from "./sensor-card"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
