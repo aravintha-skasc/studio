@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import { Sensor } from '@/lib/types';
-import { initialSensors } from '@/lib/data';
+import { mockSensors } from '@/lib/data';
 
 // In-memory store for the latest sensor data.
 // In a production app, you would use a database like Firestore.
 let latestSensorData: Record<string, Sensor> = {};
-initialSensors.forEach(sensor => {
+mockSensors.forEach(sensor => {
     latestSensorData[sensor.type] = sensor;
 });
 

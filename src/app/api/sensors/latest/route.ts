@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getLatestSensorData } from '@/app/api/sensor-data/route';
-import { initialSensors } from '@/lib/data';
+import { mockSensors } from '@/lib/data';
 import { Sensor } from '@/lib/types';
 
 
@@ -9,7 +9,7 @@ export async function GET() {
     const latestData = getLatestSensorData();
     
     // Merge latest data with initial structure to ensure all sensors are present
-    const data: Sensor[] = initialSensors.map(sensor => {
+    const data: Sensor[] = mockSensors.map(sensor => {
       const liveData = latestData[sensor.type];
       return liveData ? { ...sensor, ...liveData } : sensor;
     });
