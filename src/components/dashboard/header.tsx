@@ -36,7 +36,7 @@ export function Header() {
               className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
             >
               <Droplets className="h-5 w-5 transition-all group-hover:scale-110" />
-              <span className="sr-only">AquaGuard</span>
+              <span className="sr-only">Aqua Insight</span>
             </Link>
             <Link
               href="#"
@@ -63,7 +63,7 @@ export function Header() {
         </SheetContent>
       </Sheet>
       <div className="relative ml-auto flex-1 md:grow-0">
-        <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Aqua Insight</h1>
       </div>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
