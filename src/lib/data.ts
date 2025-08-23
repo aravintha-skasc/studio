@@ -103,6 +103,8 @@ export const mockAlerts: Alert[] = [
     value: 650,
     message: 'TDS level is critically high!',
     timestamp: Date.now() - 3600000,
+    locationName: 'Peelamedu',
+    status: 'active',
   },
   {
     id: 'alert-02',
@@ -110,6 +112,8 @@ export const mockAlerts: Alert[] = [
     value: 8.5,
     message: 'pH level is above the normal range.',
     timestamp: Date.now() - 7200000,
+    locationName: 'Manikarapalayam',
+    status: 'resolved',
   },
   {
     id: 'alert-03',
@@ -117,6 +121,8 @@ export const mockAlerts: Alert[] = [
     value: 12.0,
     message: 'High turbidity detected, potential contamination.',
     timestamp: Date.now() - 10800000,
+    locationName: 'R S Puram',
+    status: 'active',
   },
     {
     id: 'alert-04',
@@ -124,6 +130,17 @@ export const mockAlerts: Alert[] = [
     value: 620,
     message: 'TDS level is critically high!',
     timestamp: Date.now() - 86400000,
+    locationName: 'Kovundampalayam',
+    status: 'resolved',
+  },
+   {
+    id: 'alert-05',
+    sensorType: 'water_flow',
+    value: 2.5,
+    message: 'Unusually low water flow detected.',
+    timestamp: Date.now() - 172800000,
+    locationName: 'Ganeshlayout',
+    status: 'active',
   },
 ];
 

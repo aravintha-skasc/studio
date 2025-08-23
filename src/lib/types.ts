@@ -16,6 +16,8 @@ export interface Alert {
   value: number;
   message: string;
   timestamp: number;
+  locationName: string;
+  status: 'active' | 'resolved';
 }
 
 export interface Thresholds {
