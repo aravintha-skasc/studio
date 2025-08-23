@@ -94,7 +94,7 @@ export function Header() {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon">
             <LanguageIcon className="h-5 w-5" />
-            <span className="sr-only">Select language</span>
+            <span className="sr-only">language</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -107,7 +107,7 @@ export function Header() {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="overflow-hidden rounded-full">
              <Avatar className="h-9 w-9">
-              <AvatarImage src="https://placehold.co/36x36.png" alt="User Avatar" data-ai-hint="person avatar"/>
+              <AvatarImage src="https://images.unsplash.com/photo-1742414335734-9540236ed971?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNnx8d2F0ZXIlMjBkcm9wbGV0JTIwbG9nb3xlbnwwfHx8fDE3NTU5NDM2MzR8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="User Avatar" data-ai-hint="person avatar"/>
               <AvatarFallback>AD</AvatarFallback>
             </Avatar>
           </Button>
