@@ -11,7 +11,7 @@ interface WaterStorageCardProps {
 
 export function WaterStorageCard({ title, value, unit, description }: WaterStorageCardProps) {
   const isPercentage = unit === "%";
-  const displayValue = isPercentage ? value.toFixed(1) : value.toLocaleString();
+  const displayValue = isPercentage ? value.toFixed(1) : value.toLocaleString('en-US');
 
   return (
     <Card className={cn(
