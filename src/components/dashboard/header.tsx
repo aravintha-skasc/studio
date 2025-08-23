@@ -28,7 +28,7 @@ function LanguageIcon(props: React.SVGProps<SVGSVGElement>) {
             xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
-            viewBox="0 0 24 24"
+            viewBox="0 0 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
@@ -95,7 +95,6 @@ export function Header({ locations, activeLocation, onLocationChange }: HeaderPr
         </SheetContent>
       </Sheet>
       <div className="relative ml-auto flex items-center gap-2 md:grow-0">
-         <Logo className="h-8 w-auto text-primary" />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="flex items-center gap-2">
