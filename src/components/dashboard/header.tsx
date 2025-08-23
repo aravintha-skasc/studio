@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Logo } from "./logo"
 
 export function Header() {
   return (
@@ -36,7 +37,7 @@ export function Header() {
               href="#"
               className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
             >
-              <Droplets className="h-5 w-5 transition-all group-hover:scale-110" />
+              <Logo className="h-6 w-6 text-primary-foreground" />
               <span className="sr-only">Aqua Insight</span>
             </Link>
             <Link
@@ -64,7 +65,7 @@ export function Header() {
         </SheetContent>
       </Sheet>
       <div className="relative ml-auto flex-1 md:grow-0">
-        <h1 className="text-2xl font-bold tracking-tight">Aqua Insight</h1>
+         <Logo className="h-8 w-auto text-primary" />
       </div>
        <DropdownMenu>
         <DropdownMenuTrigger asChild>
