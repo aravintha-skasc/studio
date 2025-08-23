@@ -2,6 +2,7 @@ import Link from "next/link"
 import {
   Bell,
   Droplets,
+  Globe,
   LayoutDashboard,
   Menu,
   Settings,
@@ -65,6 +66,19 @@ export function Header() {
       <div className="relative ml-auto flex-1 md:grow-0">
         <h1 className="text-2xl font-bold tracking-tight">Aqua Insight</h1>
       </div>
+       <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon">
+            <Globe className="h-5 w-5" />
+            <span className="sr-only">Select language</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem>English</DropdownMenuItem>
+          <DropdownMenuItem>தமிழ் (Tamil)</DropdownMenuItem>
+          <DropdownMenuItem>हिन्दी (Hindi)</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="overflow-hidden rounded-full">
