@@ -20,7 +20,7 @@ export default function DashboardPage() {
     setLocationDetails(activeLocation.details);
   }, [activeLocation]);
 
-  // Simulate real-time data updates
+  // Simulate real-time data updates for sensors only
   useEffect(() => {
     const interval = setInterval(() => {
       setSensorData(prevData =>
@@ -46,14 +46,6 @@ export default function DashboardPage() {
           return { ...sensor, value: parseFloat(newValue.toFixed(2)) };
         })
       );
-      
-      // Also simulate storage changes
-      setLocationDetails(prevDetails => {
-          const storageChange = (Math.random() - 0.4) * (prevDetails.capacity * 0.01);
-          const newStorage = Math.max(0, Math.min(prevDetails.capacity, prevDetails.currentStorage + storageChange));
-          return {...prevDetails, currentStorage: newStorage };
-      });
-
     }, 2000); // Update every 2 seconds
 
     return () => clearInterval(interval);
