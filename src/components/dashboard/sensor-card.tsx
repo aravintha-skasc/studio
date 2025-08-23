@@ -11,11 +11,18 @@ const sensorIcons: Record<SensorType, React.ElementType> = {
 };
 
 const statusColors = {
-  normal: "text-green-500",
-  warning: "text-yellow-500",
-  danger: "text-red-500",
+  normal: "text-green-600",
+  warning: "text-yellow-600",
+  danger: "text-red-600",
   unknown: "text-gray-500"
 };
+
+const statusRingColors = {
+  normal: "ring-green-600/20",
+  warning: "ring-yellow-600/20",
+  danger: "ring-red-600/20",
+  unknown: "ring-gray-500/20"
+}
 
 const statusIcons = {
     normal: CheckCircle2,
@@ -29,7 +36,10 @@ export function SensorCard({ sensor }: { sensor: Sensor }) {
   const StatusIcon = statusIcons[sensor.status];
 
   return (
-    <Card className="shadow-sm hover:shadow-md transition-shadow duration-300">
+    <Card className={cn(
+        "shadow-sm hover:shadow-lg transition-all duration-300 ease-in-out ring-1 ring-black/5",
+        "dark:ring-white/10"
+      )}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium">{sensor.name}</CardTitle>
         <Icon className="h-5 w-5 text-muted-foreground" />
@@ -37,8 +47,12 @@ export function SensorCard({ sensor }: { sensor: Sensor }) {
       <CardContent>
         <div className="text-4xl font-bold">{sensor.value}</div>
         <p className="text-xs text-muted-foreground">{sensor.unit}</p>
-        <div className={cn("mt-4 flex items-center text-sm", statusColors[sensor.status])}>
-          <StatusIcon className="h-4 w-4 mr-1" />
+        <div className={cn(
+            "mt-4 flex items-center text-sm font-semibold ring-2 rounded-full px-3 py-1 w-fit",
+             statusColors[sensor.status],
+             statusRingColors[sensor.status]
+             )}>
+          <StatusIcon className="h-4 w-4 mr-1.5" />
           <span>{sensor.status.charAt(0).toUpperCase() + sensor.status.slice(1)}</span>
         </div>
       </CardContent>

@@ -4,7 +4,6 @@ import {
   Droplets,
   LayoutDashboard,
   Menu,
-  Search,
   Settings,
 } from "lucide-react"
 
@@ -17,13 +16,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Input } from "@/components/ui/input"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       <Sheet>
         <SheetTrigger asChild>
           <Button size="icon" variant="outline" className="sm:hidden">
@@ -65,13 +63,13 @@ export function Header() {
         </SheetContent>
       </Sheet>
       <div className="relative ml-auto flex-1 md:grow-0">
-        <h1 className="text-2xl font-semibold">Dashboard</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
       </div>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="icon" className="overflow-hidden rounded-full">
-             <Avatar>
-              <AvatarImage src="https://placehold.co/32x32.png" alt="@shadcn" data-ai-hint="person avatar" />
+          <Button variant="ghost" size="icon" className="overflow-hidden rounded-full">
+             <Avatar className="h-9 w-9">
+              <AvatarImage src="https://placehold.co/36x36.png" alt="User Avatar" data-ai-hint="person avatar"/>
               <AvatarFallback>AD</AvatarFallback>
             </Avatar>
           </Button>

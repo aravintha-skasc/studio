@@ -9,13 +9,13 @@ import { LayoutDashboard, Bell, Settings as SettingsIcon } from 'lucide-react'
 
 export default function DashboardPage() {
   return (
-    <div className="flex min-h-screen w-full bg-background">
+    <div className="flex min-h-screen w-full bg-muted/40">
       <MainSidebar />
       <div className="flex flex-1 flex-col">
         <Header />
-        <main className="flex-1 p-4 sm:p-6">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <Tabs defaultValue="dashboard">
-            <TabsList className="grid w-full grid-cols-3 md:w-auto md:inline-flex">
+            <TabsList className="grid w-full grid-cols-3 md:w-auto md:inline-flex mb-6">
               <TabsTrigger value="dashboard">
                 <LayoutDashboard className="mr-2 h-4 w-4" />
                 Dashboard
