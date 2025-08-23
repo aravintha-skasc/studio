@@ -1,0 +1,27 @@
+diff --git a/node_modules/recharts/es6/component/DefaultTooltipContent.js b/node_modules/recharts/es6/component/DefaultTooltipContent.js
+index 9593297..1f2a362 100644
+--- a/node_modules/recharts/es6/component/DefaultTooltipContent.js
++++ b/node_modules/recharts/es6/component/DefaultTooltipContent.js
+@@ -102,7 +102,7 @@ function DefaultTooltipContent(props) {
+   };
+   return /*#__PURE__*/_react.default.createElement("div", {
+     className: "recharts-default-tooltip",
+-    style: _objectSpread(_objectSpread({}, AccessibilityManager.isTabbable(props) && {
++    style: _objectSpread(_objectSpread({}, props.isAnimationActive && {
+       outline: 'none'
+     }), wrapperStyle)
+   }, props.wrapperProps), {}, {
+diff --git a/node_modules/recharts/lib/component/DefaultTooltipContent.js b/node_modules/recharts/lib/component/DefaultTooltipContent.js
+index 320626a..d92a95c 100644
+--- a/node_modules/recharts/lib/component/DefaultTooltipContent.js
++++ b/node_modules/recharts/lib/component/DefaultTooltipContent.js
+@@ -131,7 +131,7 @@ function DefaultTooltipContent(props) {
+   };
+   return /*#__PURE__*/_react.default.createElement("div", {
+     className: "recharts-default-tooltip",
+-    style: _objectSpread(_objectSpread({}, _AccessibilityManager.default.isTabbable(props) && {
++    style: _objectSpread(_objectSpread({}, props.isAnimationActive && {
+       outline: 'none'
+     }), wrapperStyle)
+   }, props.wrapperProps), {}, {
+

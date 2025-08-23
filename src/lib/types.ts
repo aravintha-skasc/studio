@@ -1,0 +1,26 @@
+export type SensorType = 'ph' | 'turbidity' | 'tds' | 'water_flow';
+
+export interface Sensor {
+  id: string;
+  name: string;
+  type: SensorType;
+  value: number;
+  unit: string;
+  timestamp: number;
+  status: 'normal' | 'warning' | 'danger';
+}
+
+export interface Alert {
+  id: string;
+  sensorType: SensorType;
+  value: number;
+  message: string;
+  timestamp: number;
+}
+
+export interface Thresholds {
+  ph_min: number;
+  ph_max: number;
+  turbidity_max: number;
+  tds_max: number;
+}
