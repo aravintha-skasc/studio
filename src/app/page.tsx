@@ -71,7 +71,7 @@ export default function DashboardPage() {
          setSensorData(analyzedData as Sensor[]);
       });
 
-    }, 15000); // Update and analyze every 15 seconds
+    }, 30000); // Update and analyze every 30 seconds
 
     // Initial analysis
      analyzeData(sensorData).then(analyzedData => {
